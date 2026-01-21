@@ -1,13 +1,13 @@
-![Travis status](https://travis-ci.org/santiagobasulto/smartcsv.svg) &nbsp; ![PyPi version](https://badge.fury.io/py/smartcsv.png)  &nbsp; ![PyPi downloads](http://img.shields.io/pypi/dm/smartcsv.svg)
+![Travis status](https://travis-ci.org/santiagobasulto/arquillian.svg) &nbsp; ![PyPi version](https://badge.fury.io/py/arquillian.png)  &nbsp; ![PyPi downloads](http://img.shields.io/pypi/dm/arquillian.svg)
 
-# Smart and awesome CSV utils
+# arquillian
 
 **CSVs are awesome, yet they're pretty dumb. Let's get them smarter!**
 
-smartcsv is a python utility to read and parse CSVs based on model definitions. Instead of just parsing the CSV into lists (like the builtin `csv` module) it adds the ability to specify models with attributes names. On top of that it adds nice features like **validation, custom parsing, failure control and nice error messages**.
+arquillian is a python utility to read and parse CSVs based on model definitions. Instead of just parsing the CSV into lists (like the builtin `csv` module) it adds the ability to specify models with attributes names. On top of that it adds nice features like **validation, custom parsing, failure control and nice error messages**.
 
 ```python
->>> reader = smartcsv.reader(file_object, columns=COLUMNS, fail_fast=False)
+>>> reader = arquillian.reader(file_object, columns=COLUMNS, fail_fast=False)
 >>> my_object = next(reader)
 >>> my_object['title']  # Accessed by model name.
 'iPhone 5c Blue'
@@ -33,7 +33,7 @@ https://www.apple.com/iphone.jpg
 ```
 
 ### Installation
-    pip install smartcsv
+    pip install arquillian
 
 ### Usage
 
@@ -77,23 +77,23 @@ COLUMNS_1 = [
 ]
 ```
 
-You can then use `smartcsv` to parse the CSV:
+You can then use `arquillian` to parse the CSV:
 
 ```python
-import smartcsv
+import arquillian
 with open('my-csv.csv', 'r') as f:
-    reader = smartcsv.reader(f, columns=COLUMNS_1)
+    reader = arquillian.reader(f, columns=COLUMNS_1)
     for obj in reader:
         print(obj['title'])
 ```
 
-`smartcsv.reader` uses the builtin `csv` module and accepts a dialect to use.
+`arquillian.reader` uses the builtin `csv` module and accepts a dialect to use.
 
 ### More advanced usage
 
 **Errors**
 
-By default `smartcsv` will raise a `smartcsv.exceptions.InvalidCSVException` when it encounters an error in a column (a missing required field, a field different than choices, a validation failure, etc). The exception will have a nice error message in that case:
+By default `arquillian` will raise a `arquillian.exceptions.InvalidCSVException` when it encounters an error in a column (a missing required field, a field different than choices, a validation failure, etc). The exception will have a nice error message in that case:
 
 ```python
 # Assuming the price field is missing
@@ -107,7 +107,7 @@ except InvalidCSVException as e:
 You can always avoid fast-failure (raising an exception on failure). You can pass the `fail_fast` argument as `False`. That will prevent exceptions, instead the errors are reported in the reader object (indicating the row number and the detail of the errors). For example, assuming a CSV with the an error in the second row:
 
 ```python
-reader = smartcsv.reader(f, columns=COLUMNS_1, fail_fast=False)
+reader = arquillian.reader(f, columns=COLUMNS_1, fail_fast=False)
 for obj in reader:
     # All the processing is done Ok without exceptions raised.
     print(obj['title'])
@@ -145,7 +145,7 @@ Some Product,55.5
 The first 3 lines don't contain any valuable data so we'll skip them.
 
 ```python
-reader = smartcsv.reader(f, columns=COLUMNS_1, fail_fast=False, skip_lines=3)
+reader = arquillian.reader(f, columns=COLUMNS_1, fail_fast=False, skip_lines=3)
 for obj in reader:
     print(obj['title'])
 ```
@@ -155,7 +155,7 @@ for obj in reader:
 By default, value of `fail_fast` is `True`. You can also mention it explicitly with `fail_fast=True`. This will cause halting execution of reader() function as soon as it faces an error in the csv file. This error can be data mismatch in between your data specification and found value in csv file. Data-validation failure also trigger `fail_fast`.
 
 ```python
-reader = smartcsv.reader(f, columns=COLUMNS_1, fail_fast=True)
+reader = arquillian.reader(f, columns=COLUMNS_1, fail_fast=True)
 for obj in reader:
     print(obj['title'])
 ```

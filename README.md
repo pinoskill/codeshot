@@ -1,6 +1,6 @@
 ![Travis status](https://travis-ci.org/santiagobasulto/arquillian.svg) &nbsp; ![PyPi version](https://badge.fury.io/py/arquillian.png)  &nbsp; ![PyPi downloads](http://img.shields.io/pypi/dm/arquillian.svg)
 
-# arquillian
+# codeshot
 
 **CSVs are awesome, yet they're pretty dumb. Let's get them smarter!**
 
